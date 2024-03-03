@@ -21,7 +21,8 @@ Response Generation: Upon completion of the command execution, Tools4AI generate
 **Implementation:**
 In the implementation of Tools4AI, the execution of shell commands is facilitated by a robust command execution engine. This engine interfaces with the operating system's shell environment or command prompt, enabling seamless execution of shell scripts and Windows commands.
 
-`- scriptName: "C:\\support\\restart_customer_portal.sh"
+```
+- scriptName: "C:\\support\\restart_customer_portal.sh"
   actionName: restartCustomerPortal
   description: Restarts the customer portal application to apply configuration changes.
 
@@ -39,4 +40,5 @@ In the implementation of Tools4AI, the execution of shell commands is facilitate
 
 - scriptName: "D:\\security\\scan_system_vulnerabilities.sh"
   actionName: scanSystemVulnerabilities
-  description: Scans the system for vulnerabilities and reports findings to the security team.`
+  description: Scans the system for vulnerabilities and reports findings to the security team.
+```
