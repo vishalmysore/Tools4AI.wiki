@@ -8,15 +8,17 @@ Script Repository: Tools4AI maintains a repository of shell scripts and Windows 
 
 **Execution Flow:**
 
-User Input Processing: Tools4AI receives user input, typically in the form of natural language prompts or predefined commands.
+**User Input Processing:** Tools4AI receives user input, typically in the form of natural language prompts or predefined commands.
 
-Intent Recognition: The system identifies the intent behind the user input, determining the corresponding action to be executed.
+**Intent Recognition: **The system identifies the intent behind the user input, determining the corresponding action to be executed.
 
-Command Resolution: Based on the recognized intent, Tools4AI resolves the appropriate shell script or Windows command from its repository.
+**Command Resolution:** Based on the recognized intent, Tools4AI resolves the appropriate shell script or Windows command from its repository.
 
-Command Execution: The resolved command is executed by the command execution engine, invoking the underlying shell environment or Windows command prompt.
+**Human Validation Loop: **Before the command execution, Tools4AI initiates a human validation loop, where a human operator for can use this for validation. This step ensures the accuracy and reliability of the commands to be executed  before proceeding actually executing them.
 
-Response Generation: Upon completion of the command execution, Tools4AI generates a response to provide feedback to the user, indicating the outcome of the operation.
+**Command Execution:** The resolved command is executed by the command execution engine, invoking the underlying shell environment or Windows command prompt.
+
+**Response Generation:** Upon completion of the command execution, Tools4AI generates a response to provide feedback to the user, indicating the outcome of the operation.
 
 **Implementation:**
 In the implementation of Tools4AI, the execution of shell commands is facilitated by a robust command execution engine. This engine interfaces with the operating system's shell environment or command prompt, enabling seamless execution of shell scripts and Windows commands.
