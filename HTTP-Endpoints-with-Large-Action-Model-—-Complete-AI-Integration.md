@@ -4,147 +4,149 @@ Leveraging Swagger JSON for Seamless Integration
 Central to Tools4AI’s functionality is its ability to leverage Swagger JSON, a widely adopted standard for describing RESTful APIs, to automate the integration of HTTP endpoints. By analyzing the Swagger documentation provided by enterprise applications, Tools4AI dynamically generates actions and maps them to the appropriate HTTP endpoints in real time. This allows users to interact with enterprise systems using natural language queries, eliminating the need for manual intervention and enhancing the overall user experience.
 ![image](https://github.com/vishalmysore/Tools4AI/assets/25938717/6029d7f9-c70e-40c2-9068-0d5925bffd3b)
 Sample swagger Json looks like this
+`{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Library Management API",
+    "description": "API for managing authors and books in a library system",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/authors": {
+      "get": {
+        "summary": "Get all authors",
+        "tags": ["Authors"],
+        "responses": {
+          "200": {
+            "description": "List of authors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Author"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a new author",
+        "tags": ["Authors"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewAuthor"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Author created successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/books": {
+      "get": {
+        "summary": "Get all books",
+        "tags": ["Books"],
+        "responses": {
+          "200": {
+            "description": "List of books",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Book"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a new book",
+        "tags": ["Books"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewBook"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Book created successfully"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Author": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "NewAuthor": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": ["name"]
+      },
+      "Book": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "author": {
+            "$ref": "#/components/schemas/Author"
+          }
+        }
+      },
+      "NewBook": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "authorId": {
+            "type": "integer"
+          }
+        },
+        "required": ["title", "authorId"]
+      }
+    }
+  }
+}`
 
-`{`
-  `"openapi": "3.0.0",`
-  `"info": {`
-    `"title": "Library Management API",`
-    `"description": "API for managing authors and books in a library system",`
-    `"version": "1.0.0"`
-  `},`
-  `"paths": {`
-    `"/api/v1/authors": {`
-      `"get": {`
-        `"summary": "Get all authors",`
-        `"tags": ["Authors"],`
-        `"responses": {`
-          `"200": {`
-            `"description": "List of authors",`
-            `"content": {`
-              `"application/json": {`
-                `"schema": {`
-                  `"type": "array",`
-                  `"items": {`
-                    `"$ref": "#/components/schemas/Author"`
-                  `}`
-                `}`
-              `}`
-            `}`
-          `}`
-        `}`
-      `},`
-      `"post": {`
-        `"summary": "Create a new author",`
-        `"tags": ["Authors"],`
-        `"requestBody": {`
-          `"required": true,`
-          `"content": {`
-            `"application/json": {`
-              `"schema": {`
-                `"$ref": "#/components/schemas/NewAuthor"`
-              `}`
-            `}`
-          `}`
-        `},`
-        `"responses": {`
-          `"201": {`
-            `"description": "Author created successfully"`
-          `}`
-        `}`
-      `}`
-    `},`
-    `"/api/v1/books": {`
-      `"get": {`
-        `"summary": "Get all books",`
-        `"tags": ["Books"],`
-        `"responses": {`
-          `"200": {`
-            `"description": "List of books",`
-            `"content": {`
-              `"application/json": {`
-                `"schema": {`
-                  `"type": "array",`
-                  `"items": {`
-                    `"$ref": "#/components/schemas/Book"`
-                  `}`
-                `}`
-              `}`
-            `}`
-          `}`
-        `}`
-      `},`
-      `"post": {`
-        `"summary": "Create a new book",`
-        `"tags": ["Books"],`
-        `"requestBody": {`
-          `"required": true,`
-          `"content": {`
-            `"application/json": {`
-              `"schema": {`
-                `"$ref": "#/components/schemas/NewBook"`
-              `}`
-            `}`
-          `}`
-        `},`
-        `"responses": {`
-          `"201": {`
-            `"description": "Book created successfully"`
-          `}`
-        `}`
-      `}`
-    `}`
-  `},`
-  `"components": {`
-    `"schemas": {`
-      `"Author": {`
-        `"type": "object",`
-        `"properties": {`
-          `"id": {`
-            `"type": "integer"`
-          `},`
-          `"name": {`
-            `"type": "string"`
-          `}`
-        `}`
-      `},`
-      `"NewAuthor": {`
-        `"type": "object",`
-        `"properties": {`
-          `"name": {`
-            `"type": "string"`
-          `}`
-        `},`
-        `"required": ["name"]`
-      `},`
-      `"Book": {`
-        `"type": "object",`
-        `"properties": {`
-          `"id": {`
-            `"type": "integer"`
-          `},`
-          `"title": {`
-            `"type": "string"`
-          `},`
-          `"author": {`
-            `"$ref": "#/components/schemas/Author"`
-          `}`
-        `}`
-      `},`
-      `"NewBook": {`
-        `"type": "object",`
-        `"properties": {`
-          `"title": {`
-            `"type": "string"`
-          `},`
-          `"authorId": {`
-            `"type": "integer"`
-          `}`
-        `},`
-        `"required": ["title", "authorId"]`
-      `}`
-    `}`
-  `}`
-`}`
+
+
 This gets mapped to actionable prompts in real time.
 
 Enhancing Enterprise Workflows with Tools4AI
